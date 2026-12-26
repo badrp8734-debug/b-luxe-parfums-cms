@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="B-Luxe Parfums — Catalogue de parfums de luxe et niches au Maroc." />
+
+  <title>B-Luxe Parfums | Catalogue</title>
+
+  <link rel="icon" type="image/png" href="/images/b-luxe-favicon.png" />
+
+  <!-- Font Awesome -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+
+      <div class="brand-group">
+
+        <a class="brand-logo" href="/html/index.html">
+          <img src="/images/b-luxe-logo.png" alt="B-Luxe Parfums" />
+        </a>
+
+        <span class="brand-divider">|</span>
+
+        <a class="brand-name" href="/html/index.html">
+          B-LUXE PARFUMS
+        </a>
+
+      </div>
+
+      <nav class="nav">
+        <a href="/html/index.html">Catalogue</a>
+        <span class="nav-divider">|</span>
+        <a href="/html/admin.html">Admin CMS</a>
+      </nav>
+
+    </div>
+  </header>
+
+
+  <main class="container">
+
+    <!-- HERO BANNER -->
+    <section class="hero-banner">
+      <img
+        src="/images/hero-banner.jpg"
+        alt="Collection Parfums — B-Luxe Parfums"
+      />
+    </section>
+
+
+    <!-- SERVICES -->
+    <section class="services-section" aria-label="Engagements et services">
+
+      <div class="services-grid">
+
+        <!-- SERVICE 1 -->
+        <div class="service-item">
+
+          <div class="service-icon-ring">
+            <i class="fa-solid fa-gem" aria-hidden="true"></i>
+          </div>
+
+          <p class="service-label">
+            Qualité Premium
+          </p>
+
+        </div>
+
+
+        <!-- SERVICE 2 -->
+        <div class="service-item">
+
+          <div class="service-icon-ring">
+            <i class="fa-solid fa-truck-fast" aria-hidden="true"></i>
+          </div>
+
+          <p class="service-label">
+            Livraison partout au Maroc
+          </p>
+
+        </div>
+
+
+        <!-- SERVICE 3 -->
+        <div class="service-item">
+
+          <div class="service-icon-ring">
+            <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+          </div>
+
+          <p class="service-label">
+            Paiement sécurisé
+          </p>
+
+        </div>
+
+
+        <!-- SERVICE 4 -->
+        <div class="service-item">
+
+          <div class="service-icon-ring">
+            <i class="fa-solid fa-headset" aria-hidden="true"></i>
+          </div>
+
+          <p class="service-label">
+            Service Client 24/7
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- TOOLBAR -->
+    <section class="toolbar">
+
+      <p id="status-text">
+        Chargement du catalogue...
+      </p>
+
+      <div class="filters">
+
+        <input
+          id="search-input"
+          type="search"
+          placeholder="Rechercher un parfum..."
+        />
+
+        <select id="brand-select">
+          <option value="">Toutes les marques</option>
+        </select>
+
+      </div>
+
+    </section>
+
+
+    <!-- PERFUMES -->
+    <section id="perfumes-grid" class="grid"></section>
+
+  </main>
+
+
+  <!-- JAVASCRIPT -->
+  <script src="../js/index.js"></script>
+
+</body>
+</html>

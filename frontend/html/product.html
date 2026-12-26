@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>B-Luxe Parfums | Détail Produit</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .product-wrap { display: grid; grid-template-columns: minmax(280px, 440px) 1fr; gap: 32px; margin-top: 24px; align-items: start; }
+    .product-img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 14px; border: 1px solid var(--border); background: var(--card); }
+    .product-info { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 24px; }
+    .product-price { font-size: 28px; font-weight: 700; color: var(--gold); margin: 14px 0; }
+    .meta-box { border-top: 1px solid var(--border); margin-top: 18px; padding-top: 14px; color: var(--muted); font-size: 14px; line-height: 1.6; }
+    .order-form { display: grid; gap: 10px; margin-top: 20px; }
+    .order-form input { background: var(--bg); color: var(--text); border: 1px solid var(--border); padding: 10px 12px; border-radius: 8px; }
+    .btn { background: var(--gold); color: #111; border: none; padding: 12px 18px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+    .back-link { color: var(--muted); text-decoration: none; font-size: 14px; }
+    @media (max-width: 780px) { .product-wrap { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="/html/index.html">B-LUXE PARFUMS</a>
+      <nav class="nav">
+        <a href="/html/index.html">Catalogue</a>
+        <a href="/html/admin.html">Admin CMS</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <a class="back-link" href="/html/index.html">← Retour au catalogue</a>
+    <div id="product-content" class="product-wrap">
+      <p>Chargement du parfum...</p>
+    </div>
+  </main>
+
+  <script src="../js/product.js"></script>
+</body>
+</html>
