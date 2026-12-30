@@ -104,7 +104,18 @@ function renderPerfume(perfume) {
     const city = document.getElementById("customer-city").value;
     const address = document.getElementById("customer-address").value.trim();
     const quantity = Math.max(1, Number(document.getElementById("order-qty").value) || 1);
-    const total = Number(currentPerfume.price || 0) * quantity;
+    const unitPrice = Number(currentPerfume.price || 0);
+    const total = unitPrice * quantity;
+
+    const items = [
+      {
+        perfumeId: currentPerfume._id,
+        brand: currentPerfume.brand || "",
+        name: currentPerfume.name || "",
+        price: unitPrice,
+        quantity
+      }
+    ];
 
     feedbackEl.innerHTML = `<p style="color:#e8d3a5;margin:0;">Envoi de la commande...</p>`;
 
@@ -120,6 +131,7 @@ function renderPerfume(perfume) {
           address,
           perfumeId: currentPerfume._id,
           quantity,
+          items,
           total
         })
       });
@@ -127,8 +139,18 @@ function renderPerfume(perfume) {
       const data = await res.json();
       if (!res.ok) throw new Error(data.message || "Erreur commande");
 
-      const orderCode = String(data._id || "").slice(-6).toUpperCase();
-      const waUrl = buildWhatsAppOrderUrl(data);
+      const orderData = {
+        ...data,
+        items: Array.isArray(data.items) && data.items.length ? data.items : items,
+        phone: data.phone || phone,
+        city: data.city || city,
+        address: data.address || address,
+        total: data.total ?? total,
+        status: data.status || "pending"
+      };
+
+      const orderCode = String(orderData._id || "").slice(-6).toUpperCase();
+      const waUrl = buildWhatsAppOrderUrl(orderData);
 
       feedbackEl.innerHTML = `
         <p style="color:#6ee7b7;margin:0 0 10px;">Commande enregistrée (#${orderCode}) — ${city} — En attente de confirmation.</p>
